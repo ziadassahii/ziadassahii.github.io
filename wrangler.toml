@@ -1,0 +1,13 @@
+# Cloudflare Pages project for this site (repo root = this folder).
+# The /functions folder becomes Pages Functions automatically.
+name = "ziadassahi"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
+
+# D1 database for Ask Me Anything. Create it first:
+#   npx wrangler d1 create ziad-ask
+# then paste the printed database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "ziad-ask"
+database_id = "dab10577-6a0c-461f-a746-2b5f92549476"

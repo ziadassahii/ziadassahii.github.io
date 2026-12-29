@@ -1,0 +1,9 @@
+# Copy to .dev.vars for local `wrangler pages dev`, or set in
+# Cloudflare dashboard -> Pages project -> Settings -> Variables and Secrets.
+ADMIN_PASSWORD=change-me-strong-password
+CRON_SECRET=change-me-long-random-string
+RESEND_API_KEY=
+NOTIFY_EMAIL=ziad.assahi.contact@gmail.com
+NOTIFY_FROM=Ask Ziad <onboarding@resend.dev>
+X_ACCESS_TOKEN=
+X_HANDLE=ziadassahi
