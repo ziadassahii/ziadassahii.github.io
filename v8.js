@@ -12,6 +12,9 @@
          half-res field pass + full-res grain pass, pointer stir / click twirl)
      ===================================================================== */
   (function grainient() {
+    /* phones: skip WebGL entirely (shader compile + per-frame canvas stalls low-end
+       GPUs); the CSS gradient fallback (.v8-no-webgl) takes over on small screens */
+    if (window.innerWidth < 720) { root.classList.add('v8-no-webgl'); return; }
     var canvas = document.createElement('canvas');
     canvas.id = 'v8-bg';
     canvas.setAttribute('aria-hidden', 'true');

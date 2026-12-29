@@ -823,6 +823,10 @@ html.fx-boot .fx-skip{
   /* intro footer: tag on its own line above the centered skip pill (no overlap on phones) */
   html.fx-boot .fx-tag{bottom:62px}
   html.fx-boot .fx-skip{bottom:14px;padding:6px 13px;font-size:11px;letter-spacing:.04em}
+  /* phones: full-screen backdrop blur + animated scanlines are the stutter culprits */
+  html.fx-boot .fx-intro{-webkit-backdrop-filter:blur(3px) saturate(1.05);backdrop-filter:blur(3px) saturate(1.05)}
+  html[data-theme="light"].fx-boot .fx-intro{-webkit-backdrop-filter:blur(3px) saturate(1.02);backdrop-filter:blur(3px) saturate(1.02)}
+  html.fx-boot .fx-intro::before,html.fx-boot .fx-intro::after{animation:none}
 }
 @media (min-width:860px) and (max-width:1239px){
   /* keep the Ask strip's right end (See Q&A) clear of the floating dock */
