@@ -1057,6 +1057,14 @@ void main() {
         '<svg class="mp__star mp__star--b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.8 6.4 3.6 9.2 12 10.8v1.6C15.6 14 12.8 16.8 12 24h-1.6C9.6 16.8 6.8 14 0 12.4v-1.6C6.8 9.2 9.6 6.4 10.4 0Z" transform="translate(.8 0)"/></svg>' +
       '</div>';
     document.body.appendChild(mp);
+    /* preload every tech logo so a tap never waits on the network for the puck face */
+    (function preloadLogos() {
+      var run = function () {
+        Object.keys(TECH).forEach(function (k) { var im = new Image(); im.src = 'logos/' + k + '.svg'; });
+      };
+      if (window.requestIdleCallback) window.requestIdleCallback(run, { timeout: 2500 });
+      else setTimeout(run, 700);
+    })();
 
     var curKey = null, curEl = null, hovered = null, lastTouch = 0;
 
@@ -1203,7 +1211,8 @@ void main() {
          instantly (no page fade, no slide, no delay).
      ===================================================================== */
   (function panelMorph() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    /* reduced motion is handled inside fill() as a short fade — never skip the
+       whole opener, or tab transitions vanish entirely on those phones */
     var ov = document.createElement('div');
     ov.className = 'v8-morph';
     ov.id = 'v8-morph';
@@ -1239,7 +1248,36 @@ void main() {
       clearTimeout(t1);
       clearTimeout(t2);
       cancelAnimationFrame(raf);
-      if (reduce) { root.classList.remove('v8-filling'); if (outgoingEl) outgoingEl.classList.remove('v8-outgoing'); outgoingEl = null; return; }
+      if (reduce) {
+        /* reduced motion: no travelling pill — one short full-screen fade wash */
+        root.classList.add('v8-filling');
+        ov.style.transition = 'none';
+        ov.style.visibility = 'visible';
+        ov.style.background = col;
+        ov.style.left = '0px';
+        ov.style.top = '0px';
+        ov.style.width = vw + 'px';
+        ov.style.height = vh + 'px';
+        ov.style.borderRadius = '0px';
+        ov.style.opacity = '1';
+        void ov.offsetWidth;
+        raf = requestAnimationFrame(function () {
+          ov.style.transition = 'opacity 220ms ease';
+          ov.style.opacity = '0';
+          t2 = setTimeout(function () { root.classList.remove('v8-filling'); }, 40);
+          t1 = setTimeout(function () {
+            root.classList.remove('v8-filling');
+            if (outgoingEl) outgoingEl.classList.remove('v8-outgoing');
+            outgoingEl = null;
+            ov.style.transition = 'none';
+            ov.style.opacity = '0';
+            ov.style.width = '0px';
+            ov.style.height = '0px';
+            ov.style.borderRadius = '480px';
+          }, 300);
+        });
+        return;
+      }
       /* the panel being left stays visible under the opening colour (no home flash
          between tabs); only the incoming panel is held back until the fade. Clicks
          run in capture phase, so the outgoing panel is still .is-open here; on
