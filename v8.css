@@ -105,6 +105,8 @@ html[data-theme="dark"] .hero-jump a.v8-tab:active{text-shadow:0 0 22px color-mi
 .hero-jump a.v8-tab--about{--tch:#b9a6ff;--trot:6deg}
 .hero-jump a.v8-tab--videos{--tch:#ff8a74;--trot:-5deg}
 .hero-jump a.v8-tab--exp{--tch:#3fd6c5;--trot:5deg}
+/* the Home chip exists only for the mobile nav bar (≤720px, section 12) */
+.hero-jump .v8-tab--home{display:none}
 html[data-theme="light"] .hero-jump a.v8-tab--contact{--tch:#9a6400;--tchi:#fff}
 html[data-theme="light"] .hero-jump a.v8-tab--about{--tch:#5d3fd3;--tchi:#fff}
 html[data-theme="light"] .hero-jump a.v8-tab--videos{--tch:#c2410c;--tchi:#fff}
@@ -902,4 +904,32 @@ html.fx-boot .fx-skip{
 @media (max-width:720px){
   .v8-aboutidx{top:8px;margin-bottom:16px}
   .v8-avail{margin-top:20px}
+  /* mobile nav bar: Home first, then sections in panel order (Work, Experience,
+     Videos, About, Contact) — one horizontally scrollable chip row on the hero,
+     and the panel bars merge their back pill + tabs into the same single row */
+  .hero-jump{flex-wrap:nowrap;justify-content:flex-start;width:100%;overflow-x:auto;padding:10px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hero-jump::-webkit-scrollbar{display:none}
+  .hero-jump>*{flex:0 0 auto}
+  .hero-jump a.v8-tab{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 15px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);font-size:15px}
+  .hero-jump a.v8-tab svg{width:18px!important;height:18px!important;padding:0!important;border-radius:0!important;background:transparent!important}
+  .hero-jump .v8-tab--home{order:1}
+  .hero-jump .jump-work-wrap{order:2}
+  .hero-jump .v8-tab--exp{order:3}
+  .hero-jump .v8-tab--videos{order:4}
+  .hero-jump .v8-tab--about{order:5}
+  .hero-jump .v8-tab--contact{order:6}
+  .hero-jump a.jump-work{display:inline-flex;align-items:center;min-height:44px;border-radius:999px}
+  .panel-bar{flex-wrap:nowrap;align-items:center}
+  .panel-back{flex:0 0 auto}
+  .panel-tabs{order:0;flex:1 1 auto;min-width:0;margin-inline-start:0;overflow-x:auto;scrollbar-width:none}
+  .panel-tabs::-webkit-scrollbar{display:none}
+  .panel-tabs a{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px}
+  /* smaller morph puck on phones so it never swallows the bio line */
+  .mp__inner{width:72px;height:72px;margin-left:-36px}
+  .mp__glow{width:96px;height:96px;margin:-48px 0 0 -48px}
+  .mp__spin{width:52px;height:52px;margin:-30px 0 0 -26px}
+  /* first GitHub month label was clipped at the card edge */
+  .hc-gh .gh-board{padding-inline:6px}
+  /* keep the last home card clear of the floating language/theme dock */
+  #main{padding-bottom:84px}
 }

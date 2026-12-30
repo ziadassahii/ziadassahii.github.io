@@ -12,9 +12,9 @@
          half-res field pass + full-res grain pass, pointer stir / click twirl)
      ===================================================================== */
   (function grainient() {
-    /* phones: skip WebGL entirely (shader compile + per-frame canvas stalls low-end
-       GPUs); the CSS gradient fallback (.v8-no-webgl) takes over on small screens */
-    if (window.innerWidth < 720) { root.classList.add('v8-no-webgl'); return; }
+    /* phones get the same grainient as desktop: resize() caps DPR and runs the field
+       pass at quarter res on small screens; the CSS fallback (.v8-no-webgl) still
+       takes over when WebGL2 is unavailable */
     var canvas = document.createElement('canvas');
     canvas.id = 'v8-bg';
     canvas.setAttribute('aria-hidden', 'true');
@@ -225,7 +225,7 @@ void main() {
       W = Math.max(1, canvas.clientWidth || window.innerWidth);
       H = Math.max(1, canvas.clientHeight || window.innerHeight);
       var mobile = W < 768;
-      dpr = Math.min(window.devicePixelRatio || 1, mobile ? 2 : 1.25);
+      dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 1.25);
       canvas.width = Math.max(1, Math.round(W * dpr));
       canvas.height = Math.max(1, Math.round(H * dpr));
       if (!gl || gl.isContextLost() || !ftex || !fbo) return;
@@ -2224,5 +2224,15 @@ void main() {
     window.addEventListener('pointermove', onMove, { passive: true });
     window.addEventListener('blur', reset);
     document.addEventListener('mouseleave', reset, { passive: true });
+  })();
+
+  /* mobile Home chip in the hero nav bar: scroll home instead of touching the hash */
+  (function () {
+    var home = document.querySelector('[data-mob-home]');
+    if (!home) return;
+    home.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
   })();
 })();
