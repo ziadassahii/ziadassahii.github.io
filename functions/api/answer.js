@@ -3,7 +3,9 @@
    Publishes the answer on X when X_ACCESS_TOKEN is configured; otherwise
    returns a compose-intent URL so the owner finishes posting in one click.
    Either way the question is marked "posted" and leaves the public site. */
-import { json, cleanText, ownerAuthorized } from '../_lib.js';
+import { json, cleanText, ownerAuthorized, preflight } from '../_lib.js';
+
+export function onRequestOptions() { return preflight(); }
 
 export async function onRequestPost(context) {
   const { request, env } = context;

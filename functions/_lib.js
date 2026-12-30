@@ -1,8 +1,20 @@
 /* Shared helpers for the Ask Me Anything Pages Functions. */
+/* The public site may be served from the is-a.dev/GitHub Pages origin while this
+   API lives on Cloudflare — allow cross-origin calls (no cookies are used; the
+   owner endpoint still requires the X-Admin-Password secret server-side). */
+export const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Password',
+  'Access-Control-Max-Age': '86400',
+};
+export function preflight() {
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
 export function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...CORS_HEADERS },
   });
 }
 

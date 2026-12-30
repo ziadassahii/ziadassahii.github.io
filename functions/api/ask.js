@@ -1,7 +1,9 @@
 /* POST /api/ask — body {question, asker?, lang?, page?}
    Saves the question as "pending" and emails the owner. Rate limit:
    max 10 questions per IP per hour (IP is stored hashed only). */
-import { json, cleanText, sha256Hex, sendEmail } from '../_lib.js';
+import { json, cleanText, sha256Hex, sendEmail, preflight } from '../_lib.js';
+
+export function onRequestOptions() { return preflight(); }
 
 export async function onRequestPost(context) {
   const { request, env } = context;

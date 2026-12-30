@@ -2,7 +2,9 @@
    Only pending questions are listed: once a question is answered and
    posted, it leaves the site (status "posted") and disappears here.
    Pending questions older than 7 days are expired on read (weekly filter). */
-import { json } from '../_lib.js';
+import { json, preflight } from '../_lib.js';
+
+export function onRequestOptions() { return preflight(); }
 
 export async function onRequestGet(context) {
   const { env } = context;

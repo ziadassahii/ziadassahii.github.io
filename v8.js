@@ -1632,6 +1632,12 @@ void main() {
         if (key === 'listEndpoint') return '/api/questions';
         if (key === 'answerEndpoint') return '/api/answer';
       }
+      /* the is-a.dev domain is served by GitHub Pages; its API lives on Cloudflare */
+      if (typeof location !== 'undefined' && location.hostname === 'ziadassahi.is-a.dev') {
+        if (key === 'askEndpoint') return 'https://ziadassahi.pages.dev/api/ask';
+        if (key === 'listEndpoint') return 'https://ziadassahi.pages.dev/api/questions';
+        if (key === 'answerEndpoint') return 'https://ziadassahi.pages.dev/api/answer';
+      }
       return fallback || '';
     }
     function adminToken() {
